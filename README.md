@@ -45,7 +45,9 @@ cp -r mako ~/.config/
 cp -r hypr ~/.config/
 ```
 
-Dependencias mínimas: `sway` / `hyprland`, `waybar`, `mako`, `kitty`, `rofi`, `fzf`, `pulseaudio` (o `pipewire-pulse`).
+Dependencias mínimas: `sway` / `hyprland`, `waybar`, `mako`, `kitty`, `rofi`, `fzf`, `swaybg`,`pulseaudio` (o `pipewire-pulse`).
+
+Bueno el script esta en desarrollo usalo pero considera que aun esta en beta
 
 ## Notas
 
