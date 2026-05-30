@@ -1,0 +1,480 @@
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#                     CONFIGURACIÓN DE SWAY                   #
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#
+# Archivo principal de configuración para Sway.
+# Sway es un compositor Wayland compatible con i3.
+#
+# Este archivo define:
+#   • Variables globales
+#   • Pantallas y fondos
+#   • Entradas (teclado/touchpad)
+#   • Atajos de teclado
+#   • Workspaces
+#   • Layouts
+#   • Scratchpad
+#   • Redimensionamiento
+#   • Utilidades multimedia
+#   • Waybar y bordes
+#
+# Referencia completa:
+# man 5 sway
+#
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+
+
+
+#=============================================================#
+#                         VARIABLES                           #
+#=============================================================#
+#
+# Aquí se definen variables reutilizables.
+# Esto permite cambiar configuraciones importantes
+# desde un solo lugar.
+#
+
+# Tecla principal (Mod4 = tecla SUPER/WINDOWS)
+set $mod Mod4
+
+# Teclas de navegación estilo Vim
+# h = izquierda
+# j = abajo
+# k = arriba
+# l = derecha
+set $left h
+set $down j
+set $up k
+set $right l
+
+# Terminal predeterminada
+set $term kitty
+
+# Navegador 
+set $browser waterfox
+
+# Gestor de archivos
+set $file-manager exec nautilus
+
+# Editor de codigo
+set $editor kitty -e nvim
+
+# Lanzador de aplicaciones
+# rofi abrirá el menú en modo "drun"
+# mostrando aplicaciones gráficas con iconos.
+set $menu rofi -show drun -show-icons
+set $menu-theme rofi-theme-selector
+
+#=============================================================#
+#                    CONFIGURACIÓN DE OUTPUT                  #
+#=============================================================#
+#
+# Esta sección controla monitores, resoluciones,
+# posiciones y fondos de pantalla.
+#
+
+# Fondo de pantalla global
+# "fill" ajusta la imagen rellenando toda la pantalla.
+output * bg ~/Imágenes/Wallpapers/Nier.jpg fill
+
+#
+# Ejemplo de configuración de monitor:
+#
+# output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# Puedes obtener el nombre de tus monitores con:
+# swaymsg -t get_outputs
+#
+
+
+
+#=============================================================#
+#                    CONFIGURACIÓN DE IDLE                    #
+#=============================================================#
+#
+# Esta sección se utiliza para:
+#   • bloqueo automático
+#   • apagado de pantallas
+#   • acciones al suspender
+#
+# Actualmente está comentada.
+#
+
+#
+# Ejemplo funcional:
+#
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+#
+# Funcionamiento:
+#
+#   • Después de 300 segundos:
+#       bloquea la pantalla usando swaylock
+#
+#   • Después de 600 segundos:
+#       apaga las pantallas
+#
+#   • Cuando el sistema vuelve a activarse:
+#       vuelve a encender las pantallas
+#
+#   • Antes de suspender:
+#       bloquea automáticamente la sesión
+#
+
+
+
+#=============================================================#
+#                    CONFIGURACIÓN DE INPUT                   #
+#=============================================================#
+#
+# Configuración de dispositivos de entrada:
+# teclados, touchpads, mouse, etc.
+#
+
+#
+# Ejemplo para touchpad:
+#
+input type:touchpad {
+       #dwt enabled
+       tap enabled
+       #natural_scroll enabled
+       middle_emulation enabled
+ }
+#
+# Explicación:
+#
+#   dwt enabled
+#       Desactiva el touchpad mientras escribes
+#
+#   tap enabled
+#       Permite hacer clic tocando el touchpad
+#
+#   natural_scroll enabled
+#       Invierte el desplazamiento tipo móvil/macOS
+#
+#   middle_emulation enabled
+#       Simula clic central usando ambos botones
+#
+
+# Configuración del teclado
+input type:keyboard {
+
+       # Distribución del teclado en español
+       xkb_layout "es"
+}
+
+#
+# También puedes configurar dispositivos individuales.
+# Más información:
+# man 5 sway-input
+#
+
+
+
+#=============================================================#
+#                     ATAJOS DE TECLADO                       #
+#=============================================================#
+
+
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#                          BÁSICOS                            #
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+
+# Abrir terminal
+bindsym $mod+Return exec $term
+
+# Cerrar ventana enfocada
+bindsym $mod+Shift+q kill
+
+# Abrir Navegador
+bindsym $mod+b exec $browser
+
+# Abrir Gestor de archivo
+bindsym $mod+e exec $file-manager
+
+# Editor de texto
+bindsym $mod+n exec $editor
+
+# Abrir lanzador de aplicaciones
+bindsym $mod+r exec $menu
+bindsym $mod+Shift+r exec $menu-theme
+
+#
+# Permite mover ventanas flotantes usando:
+#   SUPER + Click izquierdo
+#
+# Permite redimensionarlas usando:
+#   SUPER + Click derecho
+#
+# También funciona con ventanas no flotantes.
+#
+floating_modifier $mod normal
+
+# Recargar configuración de Sway
+bindsym $mod+Shift+c reload
+
+#
+# Cerrar sesión de Sway mostrando advertencia
+#
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Cerrar sesion de sway?.' -B 'Yes, exit sway' 'swaymsg exit'
+
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#                        NAVEGACIÓN                           #
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+
+# Mover el foco entre ventanas usando hjkl
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+# Alternativa usando flechas
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Mover ventanas usando hjkl + Shift
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+
+# Alternativa usando flechas
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#                         WORKSPACES                          #
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+
+# Cambiar entre escritorios virtuales
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+# Mover ventana actual a otro workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+#
+# Los workspaces pueden tener nombres personalizados.
+# Aquí se usan números del 1 al 10.
+#
+
+
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#                           LAYOUTS                           #
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+
+#
+# Dividir contenedores:
+#
+#   splith → división horizontal
+#   splitv → división vertical
+#
+bindsym Mod1+b splith
+bindsym Mod1+v splitv
+
+#
+# Cambiar entre layouts:
+#
+#   stacking → ventanas apiladas
+#   tabbed   → pestañas
+#   split    → mosaico tradicional
+#
+bindsym Mod1+s layout stacking
+bindsym Mod1+w layout tabbed
+bindsym Mod1+e layout toggle split
+
+# Pantalla completa
+bindsym Mod1+space fullscreen
+
+# Alternar entre modo flotante y tiled
+bindsym Ctrl+Mod1+space floating toggle
+
+# Cambiar foco entre ventanas flotantes y tiled
+bindsym $mod+space focus mode_toggle
+
+# Enfocar contenedor padre
+bindsym $mod+a focus parent
+
+
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#                         SCRATCHPAD                          #
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+
+#
+# Scratchpad:
+# espacio oculto donde guardar ventanas temporalmente.
+#
+
+# Enviar ventana al scratchpad
+bindsym $mod+Shift+minus move scratchpad
+
+#
+# Mostrar u ocultar ventanas del scratchpad.
+# Si hay varias, irá alternando entre ellas.
+#
+bindsym $mod+minus scratchpad show
+
+
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#                    REDIMENSIONAR VENTANAS                   #
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+
+#
+# Modo especial para redimensionar contenedores.
+#
+
+mode "resize" {
+
+    #
+    # Cambios de tamaño usando hjkl
+    #
+
+    # Reduce ancho
+    bindsym $left resize shrink width 3px
+
+    # Aumenta alto
+    bindsym $down resize grow height 3px
+
+    # Reduce alto
+    bindsym $up resize shrink height 3px
+
+    # Aumenta ancho
+    bindsym $right resize grow width 3px
+
+    #
+    # Alternativa usando flechas
+    #
+    bindsym Left resize shrink width 3px
+    bindsym Down resize grow height 3px
+    bindsym Up resize shrink height 3px
+    bindsym Right resize grow width 3px
+
+    #
+    # Salir del modo resize
+    #
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+# Entrar al modo resize
+bindsym Mod1+r mode "resize"
+
+
+
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+#                         UTILIDADES                          #
+#━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━#
+
+#
+# Controles multimedia usando PulseAudio
+#
+
+# Silenciar audio
+bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+
+# Bajar volumen
+bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+
+# Subir volumen
+bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+
+# Silenciar micrófono
+bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+
+#
+# Control de brillo usando brightnessctl
+#
+
+# Reducir brillo
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# Aumentar brillo
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+
+#
+# Captura de pantalla usando grim
+#
+bindsym Print exec grim
+
+
+
+#=============================================================#
+#                    CONFIGURACIONES EXTRA                    #
+#=============================================================#
+
+#
+# Incluye configuraciones adicionales desde:
+# /etc/sway/config.d/
+#
+include /etc/sway/config.d/*
+
+
+
+#=============================================================#
+#                            EXESCS                           #
+#=============================================================#
+
+#
+# Ejecuta el script de inicio de Waybar
+# cada vez que Sway inicia o recarga configuración.
+#
+exec_always --no-startup-id ~/.config/waybar/scripts/launch.sh
+exec_always --no-startup-id ~/.config/mako/bienvenido.sh
+exec_always --no-startup-id mako
+
+
+
+#=============================================================#
+#                           BORDES                            #
+#=============================================================#
+
+#
+# Espacio interno entre ventanas
+#
+gaps inner 5
+
+#
+# Espacio externo entre ventanas y borde de pantalla
+#
+gaps outer 5
+
+#
+# Bordes de ventanas normales
+#
+default_border pixel 0
+
+#
+# Bordes de ventanas flotantes
+#
+default_floating_border pixel 0

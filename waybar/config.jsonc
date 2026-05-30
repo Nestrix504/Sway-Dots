@@ -1,0 +1,234 @@
+{
+  // ─── Configuración general de la barra ────────────────────────────────────
+  // Define en qué monitor se muestra, posición, capa y tamaño
+  //"output": "eDP-1",
+  "layer": "top",               // Capa superior (encima de ventanas)
+  "position": "top",            // Barra en la parte superior
+  "height": 30,                 // Altura de la barra en píxeles
+  "width": 1300,                // Ancho total en píxeles
+  "margin-top": 5,              // Margen superior externo
+  "margin-bottom": -5,          // Margen inferior negativo (compensa borde)
+
+  // ─── Módulos por sección ──────────────────────────────────────────────────
+  // Cada array lista los módulos en orden de aparición dentro de su bloque.
+  // Waybar detecta automáticamente el compositor en uso y solo carga los
+  // módulos compatibles. Por eso pueden coexistir sway/* y hyprland/*.
+
+  "modules-left": [
+    "custom/logo",              // Logo del sistema (lanzador rofi)
+    "custom/separator",         // Separador visual "|"
+
+    "sway/workspaces",          // Espacios de trabajo (Sway)
+    "hyprland/workspaces",      // Espacios de trabajo (Hyprland)
+
+    "sway/scratchpad",          // Ventanas en el scratchpad (Sway)
+    "custom/separator",         // Separador visual "|"
+    "temperature",              // Temperatura del CPU
+    "custom/separator",         // Separador visual "|"
+    "custom/power-profile"      // Perfil de energía (ahorro/balanceado/rendimiento)
+
+  ],
+
+  "modules-center": [
+    "clock#date",               // Fecha (día y mes)
+    "custom/separator",         // Separador visual "|"
+    "clock",                    // Reloj (hora actual)
+    "custom/separator",         // Separador visual "|"
+    "network"                   // Estado de red Wi-Fi/Ethernet
+  ],
+
+  "modules-right": [
+    "cpu",                      // Uso de CPU
+    "custom/separator",         // Separador visual "|"
+    "memory",                   // Uso de memoria RAM
+    "custom/separator",         // Separador visual "|"
+    "disk",                     // Uso de disco
+    "custom/separator",         // Separador visual "|"
+    "backlight",                // Brillo de la pantalla
+    "custom/separator",         // Separador visual "|"
+    "pulseaudio",               // Volumen de audio
+    "custom/separator",         // Separador visual "|"
+    "battery",                  // Estado de la batería
+    "custom/separator",         // Separador visual "|"
+    "custom/power"              // Botón de apagado
+  ],
+
+  // ─── Definición de módulos personalizados y del sistema ───────────────────
+
+  "custom/logo": {
+    "format": " ",             // Icono de Artix Linux (Nerd Font)
+    "tooltip": false,            // Sin tooltip al hacer hover
+    "on-click": "rofi -show drun -show-icons",  // Abre lanzador de apps
+    "on-click-right": "~/.config/waybar/scripts/wallpaper.sh"  // Cambia fondo
+  },
+
+  "custom/separator": {
+    "format": "|"               // Simple separador entre módulos
+  },
+
+  "disk": {
+    "interval": 60,              // Actualiza cada 60 segundos
+    "format": "󰋊 {percentage_used}%",   // Muestra porcentaje usado
+    "tooltip-format": "{used}/{total}"   // Tooltip: usado / total
+  },
+
+  "cpu": {
+    "interval": 1,               // Actualiza cada segundo
+    "format": " {usage}%",      // Muestra porcentaje de uso
+    "tooltip-format": "{usage}%",
+    "on-click": "kitty -e htop"  // Abre htop al hacer clic
+  },
+
+  "temperature": {
+    "critical-threshold": 80,    // Temperatura crítica en °C
+    "format": " {temperatureC}°C{icon}",
+    "format-icons": ["  ", "  ", "  "]  // Iconos según temperatura
+  },
+
+  "sway/workspaces": {
+    "on-click": "activate",      // Activa el workspace al hacer clic
+    "format": "{icon}",          // Usa los iconos definidos abajo
+    "format-icons": {
+      "1": "I",
+      "2": "II",
+      "3": "III",
+      "4": "IV",
+      "5": "V",
+      "6": "VI",
+      "7": "VII",
+      "8": "VIII",
+      "9": "IX",
+      "10": "X",
+      "focused": "󱓻"            // Icono para el workspace activo
+    },
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    }
+  },
+
+  "sway/scratchpad": {
+    "format": " {count}",       // Muestra número de ventanas ocultas
+    "show-empty": false,          // Oculta si no hay ventanas
+    "tooltip": true,
+    "tooltip-format": "{app}: {title}"
+  },
+
+  // ─── Workspaces de Hyprland ──────────────────────────────────────────────
+  // Muestra y permite navegar entre los espacios de trabajo de Hyprland.
+  // Solamente se activa cuando Hyprland es el compositor en ejecucion.
+  // Formato similar al de Sway pero con propiedades especificas de Hyprland.
+  "hyprland/workspaces": {
+    "on-click": "activate",      // Cambia al workspace al hacer clic
+    "format": "{icon}",          // Usa los iconos personalizados
+    "format-icons": {
+      "1": "I",
+      "2": "II",
+      "3": "III",
+      "4": "IV",
+      "5": "V",
+      "6": "VI",
+      "7": "VII",
+      "8": "VIII",
+      "9": "IX",
+      "10": "X",
+      "urgent": "",            // Workspace con urgencia
+      "focused": "󱓻",           // Workspace activo
+      "default": ""            // Workspace inactivo
+    },
+    "persistent-workspaces": {   // Workspaces que siempre se muestran
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    }
+  },
+
+  "clock#date": {
+    "format": "󰸗 {:%b %d}",     // Fecha: "May 26"
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>"  // Muestra calendario al hover
+  },
+
+  "clock": {
+    "format": "{:%I:%M %p}",     // Hora: "12:30 PM" (formato 12h)
+    "tooltip": false,
+    "on-click": null
+  },
+
+  "battery": {
+    "interval": 1,
+    "states": {
+      "good": 80,                // ≥80% → estado "good"
+      "warning": 30,             // ≤30% → estado "warning"
+      "critical": 20             // ≤20% → estado "critical"
+    },
+    // Formatos según el estado de carga
+    "format": "  {capacity}%",               // Por defecto
+    "format-charging": " {capacity}%",        // Cargando
+    "format-discharging": "  {capacity}%",    // Descargando
+    "format-critical": "  {capacity}% (Critica!!)",
+    "format-charging-warning": " {capacity}%",
+    "format-charging-critical": " {capacity}%",
+    "format-discharging-critical": "  {capacity}% (critica!!)",
+    // Tooltips
+    "tooltip-format": "{time} remaining",
+    "tooltip-format-charging": "{time} until full",
+    "tooltip-format-discharging": "{time} remaining" 
+  },
+
+  "pulseaudio": {
+    "tooltip": false,
+    "scroll-step": 5,            // Sube/baja volumen de 5 en 5 con scroll
+    "format": "{icon} {volume}%",
+    "format-muted": "  muteado",  // Cuando está silenciado
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",  // Silencia/activa
+    "format-icons": {
+      "default": [" ", " ", " "]  // Bajo, medio, alto
+    }
+  },
+
+  "backlight": {
+    "format": "{percent}% {icon}",
+    "format-icons": [" ", "", "", "", "", "", "", "", "  "]
+    // Progresión de iconos de brillo: de mínimo a máximo
+  },
+
+  "memory": {
+    "interval": 1,
+    "format": "  {}%",
+    "tooltip-format": "{used}/{total} GiB",
+    "on-click": "kitty -e htop"
+  },
+
+  "custom/power": {
+    "format": "󰤆 ",               // Icono de poder
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/power-menu.sh"  // Menú de apagado
+  },
+
+  // ─── Perfil de energía ───────────────────────────────────────────────────
+  // Muestra el perfil activo (ahorro/balanceado/rendimiento).
+  // Al hacer clic, cambia al siguiente perfil (ciclo).
+  // Requiere sudoers: nest ALL=(ALL) NOPASSWD: /usr/bin/tee
+  // Dependencia: cpupower + driver intel_pstate
+  "custom/power-profile": {
+    "exec": "~/.config/waybar/scripts/power-profile.sh",        // Consulta perfil actual
+    "on-click": "~/.config/waybar/scripts/power-profile.sh cycle",  // Cambia perfil
+    "interval": 5,                                              // Actualiza cada 5s
+    "return-type": "json",                                      // Salida en JSON
+    "tooltip": true                                             // Muestra tooltip
+  },
+
+  "network": {
+    "format": " {ifname}  ",    // Nombre de interfaz + icono Wi-Fi
+    "format-disconnected": "  ",  // Icono de alerta si no hay conexión
+    "tooltip-format": "IP: {ipaddr}",
+    "on-click": "kitty -e ~/.config/waybar/scripts/network-menu.sh",
+    "max-length": 50
+  }
+}

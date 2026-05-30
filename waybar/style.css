@@ -1,0 +1,190 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Waybar — Estilo principal
+   ═══════════════════════════════════════════════════════════════════════════
+   Este archivo define la apariencia visual de la barra Waybar.
+   Utiliza variables CSS (como @foreground, @background, @critical, etc.)
+   que son inyectadas por el tema de Sway (swaync / sistema).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Estilo base: todos los elementos ───────────────────────────────────────
+   Se aplica a cualquier widget dentro de Waybar usando el selector universal *.
+   Define la tipografía, color de texto y resetea bordes/radios. */
+
+* {
+  /* background-color: @foreground; */  /* Comentado: disponible si se necesita */
+  color: @foreground;                  /* Color de texto heredado del tema */
+
+  border: none;                        /* Sin bordes en ningún elemento */
+  border-radius: 0;                    /* Sin bordes redondeados por defecto */
+  min-height: 0;                       /* Evita alturas mínimas no deseadas */
+  font-family: "JetBrainsMono Nerd Font", monospace;  /* Fuente mono con iconos */
+  font-size: 14px;                     /* Tamaño base del texto */
+  font-weight: bold;                   /* Texto en negrita para mejor legibilidad */
+}
+
+
+/* ─── Módulos laterales ──────────────────────────────────────────────────────
+   Añade un margen interno en los extremos izquierdo y derecho de la barra
+   para que el contenido no quede pegado al borde. */
+
+.modules-left {
+  margin-left: 8px;                    /* Separa los módulos del borde izquierdo */
+}
+
+.modules-right {
+  margin-right: 8px;                   /* Separa los módulos del borde derecho */
+}
+
+
+/* ─── Barra principal (#waybar) ──────────────────────────────────────────────
+   Contenedor raíz de toda la barra. Se le aplica un fondo semitransparente
+   y bordes redondeados para dar un efecto flotante (como un pill). */
+
+#waybar {
+  background: rgba(0, 0, 0, 0.4);      /* Fondo negro al 40% de opacidad */
+  border-radius: 120px;                /* Bordes muy redondeados (efecto píldora) */
+}
+
+
+/* ─── Botones de workspaces ──────────────────────────────────────────────────
+   Resetea por completo el estilo nativo de los botones y define un espaciado
+   compacto entre los indicadores de espacios de trabajo. */
+
+#workspaces button {
+  all: initial;                        /* Elimina TODO estilo de navegador/GTK */
+  padding: 0 6px;                      /* Espaciado horizontal interno */
+  margin: 0 1.5px;                     /* Margen mínimo entre botones */
+  min-width: 9px;                      /* Ancho mínimo para que sean cliqueables */
+}
+
+/* Workspace vacío: se vuelve semitransparente para no distraer */
+#workspaces button.empty {
+  opacity: 0.5;
+}
+
+/* Workspace con urgencia: cambia de color para llamar la atención */
+#workspaces button.urgent {
+  color: @critical;                    /* Usa el color crítico del tema (ej. rojo) */
+}
+
+
+/* ─── Módulos de información ──────────────────────────────────────────────────
+   Grupo de módulos que muestran datos del sistema (CPU, RAM, disco, batería,
+   reloj, audio, brillo, logo y botón de apagado).
+   Todos comparten el mismo espaciado y ancho mínimo. */
+
+#scratchpad,
+#cpu,
+#disk,
+#memory,
+#battery,
+#clock,
+#pulseaudio,
+#backlight,
+#custom-logo,
+#custom-power,
+#custom-power-profile {
+  min-width: 12px;                     /* Evita que se encojan demasiado */
+  margin: 0 7.5px;                    /* Espaciado horizontal entre módulos */
+}
+
+
+/* ─── Tooltips ────────────────────────────────────────────────────────────────
+   Ventanas emergentes que aparecen al pasar el mouse sobre algunos módulos. */
+
+tooltip {
+  padding: 2px;                        /* Pequeño relleno interno */
+}
+
+
+/* ─── Clase oculta ────────────────────────────────────────────────────────────
+   Utilizada por Waybar para ocultar ciertos elementos sin eliminarlos del DOM. */
+
+.hidden {
+  opacity: 0;                          /* Invisible pero sigue ocupando espacio */
+}
+
+
+/* ─── Ajustes individuales ────────────────────────────────────────────────────
+   Reglas específicas para módulos particulares que necesitan
+   desplazamiento o estilos distintos al grupo genérico. */
+
+/* Botón de apagado: más separado del resto */
+#custom-power {
+  margin-left: 15px;
+}
+
+/* Separador personalizado: semitransparente para que no compita visualmente */
+#custom-separator {
+  opacity: 0.5;
+}
+
+/* Scratchpad: ligeramente separado del workspace anterior */
+#scratchpad {
+  margin-left: 15px;
+}
+
+
+/* ─── Estados de la batería ───────────────────────────────────────────────────
+   Colores dinámicos según el nivel de carga y si está conectada.
+   Las variables @critical, @warning y @good vienen del tema del sistema. */
+
+/* Batería crítica (< 20%): color de alerta */
+#battery.critical {
+  color: @critical;
+}
+
+/* Batería baja (< 30%): color de advertencia */
+#battery.warning {
+  color: @warning;
+}
+
+/* Batería cargando: color positivo */
+#battery.charging {
+  color: @good;
+}
+
+
+/* ─── Animación de parpadeo (batería crítica) ─────────────────────────────────
+   Cuando la batería está en estado crítico, el icono parpadea
+   alternando entre el color de fondo y el color crítico. */
+
+@keyframes blink-critical {
+  0% {
+    color: @background;                /* Se vuelve del color del fondo (invisible) */
+  }
+
+  50% {
+    color: @critical;                  /* Se vuelve del color crítico (visible) */
+  }
+
+  100% {
+    color: @background;                /* Vuelve a invisible */
+  }
+}
+
+/* Aplica la animación de parpadeo al estado crítico de la batería */
+#battery.critical {
+  animation: blink-critical 1s infinite;  /* Parpadea cada 1 segundo, infinito */
+  color: @critical;                       /* Color base mientras parpadea */
+}
+
+
+/* ─── Perfiles de energía ─────────────────────────────────────────────────────
+   Cada perfil tiene un color distinto para identificar visualmente
+   el modo activo sin necesidad de leer el tooltip. */
+
+/* Ahorro de energía: color verde/azul — eficiencia */
+#custom-power-profile.ahorro {
+  color: #a6e3a1;                        /* Verde suave (ahorro) */
+}
+
+/* Modo balanceado: color amarillo — punto medio */
+#custom-power-profile.balanceado {
+  color: #f9e2af;                        /* Amarillo claro (balance) */
+}
+
+/* Alto rendimiento: color rojo/naranja — máxima potencia */
+#custom-power-profile.rendimiento {
+  color: #f38ba8;                        /* Rojo suave (rendimiento) */
+}
